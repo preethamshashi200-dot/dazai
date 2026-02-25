@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BiasBreaker AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    textarea {
+      width: 90%;
+      height: 150px;
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg,#6366f1,#22d3ee);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #result {
+      margin-top: 30px;
+      text-align: left;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+
+    .loading {
+      margin-top: 20px;
+      color: #22d3ee;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔥 BiasBreaker AI</h1>
+  <p>Paste any news article below</p>
+
+  <textarea id="article" placeholder="Paste article here..."></textarea>
+  <br>
+  <button onclick="analyze()">Analyze Bias</button>
+
+  <div class="loading" id="loading"></div>
+  <div id="result"></div>
+
+  <script>
+    async function analyze() {
+      const text = document.getElementById("article").value;
+      const resultDiv = document.getElementById("result");
+      const loading = document.getElementById("loading");
+
+      if (!text) {
+        alert("Please paste article text");
+        return;
+      }
+
+      loading.innerText = "Analyzing...";
+      resultDiv.innerHTML = "";
+
+      const response = await fetch("/api/analyze", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text })
+      });
+
+      const data = await response.json();
+
+      loading.innerText = "";
+
+      if (data.result) {
+        resultDiv.innerText = data.result;
+      } else {
+        resultDiv.innerText = "Error: " + JSON.stringify(data);
+      }
+    }
+  </script>
+
+</body>
+</html>
